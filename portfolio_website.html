@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galih Eza Kurniawansyah | Full-Stack Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#0B0F17',
+                            800: '#111827',
+                            700: '#1F2937',
+                            600: '#374151'
+                        },
+                        accent: {
+                            cyan: '#06B6D4',
+                            emerald: '#10B981',
+                            blue: '#3B82F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Glow Effects & Transitions */
+        .glow-cyan {
+            box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.35);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.35);
+        }
+        .glow-text-cyan {
+            text-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+        }
+        .gradient-border {
+            position: relative;
+            background-clip: padding-box;
+            border: 1px solid transparent;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(to right, #06B6D4, #10B981);
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .light .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06B6D4;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-200 font-sans antialiased selection:bg-cyan-500 selection:text-white transition-colors duration-300 light:bg-slate-50 light:text-slate-800">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 bg-dark-800 border border-emerald-500/50 text-white px-5 py-4 rounded-xl shadow-2xl">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <h4 class="font-semibold text-sm" id="toast-title">Pesan Terkirim!</h4>
+            <p class="text-xs text-gray-400" id="toast-msg">Terima kasih telah menghubungi Galih.</p>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-panel border-b border-gray-800/60 light:border-slate-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#hero" class="flex items-center gap-2 group">
+                    <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-dark-900 font-extrabold text-xl shadow-lg group-hover:scale-105 transition-transform">
+                        GE
+                    </span>
+                    <span class="font-extrabold text-xl tracking-wider text-white light:text-slate-900">
+                        GEK<span class="text-cyan-400">.</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#about" class="hover:text-cyan-400 transition-colors">Tentang</a>
+                    <a href="#skills" class="hover:text-cyan-400 transition-colors">Keahlian</a>
+                    <a href="#projects" class="hover:text-cyan-400 transition-colors">Proyek</a>
+                    <a href="#experience" class="hover:text-cyan-400 transition-colors">Pengalaman</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Actions & Mobile Menu Button -->
+                <div class="flex items-center gap-4">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-dark-800 border border-gray-700/60 text-gray-300 hover:text-cyan-400 hover:border-cyan-500/50 transition-all light:bg-slate-200 light:border-slate-300 light:text-slate-700">
+                        <i class="fa-solid fa-moon text-lg dark:block hidden"></i>
+                        <i class="fa-solid fa-sun text-lg dark:hidden block text-amber-500"></i>
+                    </button>
+
+                    <!-- CV Download Button -->
+                    <a href="#contact" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-dark-900 hover:opacity-90 hover:shadow-lg hover:shadow-cyan-500/20 transition-all">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>Resume</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle Button -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Mobile Menu" class="md:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="hidden md:hidden bg-dark-900/95 border-b border-gray-800 px-4 pt-2 pb-6 space-y-3" id="mobile-menu">
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Tentang</a>
+            <a href="#skills" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Keahlian</a>
+            <a href="#projects" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Proyek</a>
+            <a href="#experience" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Pengalaman</a>
+            <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Kontak</a>
+            <div class="pt-2">
+                <a href="#contact" class="w-full flex justify-center items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-dark-900">
+                    <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="pt-20">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-[calc(100vh-80px)] flex items-center justify-center relative overflow-hidden py-16">
+            <!-- Background Glow Orbs -->
+            <div class="absolute top-1/4 left-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Text Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-mono tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                            Available for Opportunities & Projects
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight tracking-tight light:text-slate-900">
+                            Halo, saya <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent glow-text-cyan">Galih Eza K.</span>
+                        </h1>
+                        
+                        <p class="text-xl sm:text-2xl font-semibold text-gray-300 light:text-slate-700">
+                            Full-Stack Developer & Computer Science Student
+                        </p>
+                        
+                        <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed light:text-slate-600">
+                            Berfokus pada rancang bangun aplikasi web modern yang cepat, aman, dan scalable. Menggabungkan arsitektur backend yang solid dengan tampilan frontend yang responsif serta intuitif.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 text-dark-900 hover:shadow-lg hover:shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center">
+                                <i class="fa-solid fa-code mr-2"></i> Lihat Proyek
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold bg-dark-800 border border-gray-700 hover:border-cyan-400 text-white hover:text-cyan-400 transition-all text-center light:bg-white light:border-slate-300 light:text-slate-800">
+                                <i class="fa-solid fa-paper-plane mr-2"></i> Hubungi Saya
+                            </a>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="flex items-center justify-center lg:justify-start gap-5 pt-6 text-gray-400">
+                            <a href="https://github.com" target="_blank" aria-label="GitHub Profile" class="p-3 rounded-xl bg-dark-800 border border-gray-800 hover:border-cyan-400 hover:text-cyan-400 transition-all hover:scale-110">
+                                <i class="fa-brands fa-github text-xl"></i>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn Profile" class="p-3 rounded-xl bg-dark-800 border border-gray-800 hover:border-cyan-400 hover:text-cyan-400 transition-all hover:scale-110">
+                                <i class="fa-brands fa-linkedin-in text-xl"></i>
+                            </a>
+                            <a href="mailto:galiheza@example.com" aria-label="Email Address" class="p-3 rounded-xl bg-dark-800 border border-gray-800 hover:border-cyan-400 hover:text-cyan-400 transition-all hover:scale-110">
+                                <i class="fa-regular fa-envelope text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Profile Visual Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-72 sm:w-80 h-96 rounded-3xl bg-gradient-to-b from-dark-800 to-dark-900 border border-gray-800 p-4 shadow-2xl glow-cyan group">
+                            <!-- Floating Code Badge Top Right -->
+                            <div class="absolute -top-4 -right-4 bg-dark-800 border border-emerald-500/50 rounded-xl px-4 py-2 text-xs font-mono text-emerald-400 shadow-xl flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Node.js & React
+                            </div>
+                            <!-- Floating Code Badge Bottom Left -->
+                            <div class="absolute -bottom-4 -left-4 bg-dark-800 border border-cyan-500/50 rounded-xl px-4 py-2 text-xs font-mono text-cyan-400 shadow-xl flex items-center gap-2">
+                                <i class="fa-solid fa-shield-halved"></i> Web Security
+                            </div>
+                            
+                            <div class="w-full h-full rounded-2xl overflow-hidden bg-dark-900 border border-gray-800 relative flex flex-col justify-between p-6">
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                                        <span class="text-xs font-mono text-gray-500 ml-2">developer.json</span>
+                                    </div>
+                                    <div class="font-mono text-xs text-gray-300 space-y-1 pt-2">
+                                        <p><span class="text-cyan-400">const</span> <span class="text-emerald-400">developer</span> = {</p>
+                                        <p class="pl-4"><span class="text-gray-400">name:</span> <span class="text-amber-300">'Galih Eza'</span>,</p>
+                                        <p class="pl-4"><span class="text-gray-400">campus:</span> <span class="text-amber-300">'STIE Insan Pembangunan'</span>,</p>
+                                        <p class="pl-4"><span class="text-gray-400">major:</span> <span class="text-amber-300">'Computer Science'</span>,</p>
+                                        <p class="pl-4"><span class="text-gray-400">focus:</span> [<span class="text-amber-300">'Fullstack'</span>, <span class="text-amber-300">'CyberSec'</span>],</p>
+                                        <p class="pl-4"><span class="text-gray-400">passionate:</span> <span class="text-purple-400">true</span></p>
+                                        <p>};</p>
+                                    </div>
+                                </div>
+                                <div class="bg-dark-800/80 rounded-xl p-4 border border-gray-700/50 backdrop-blur-md">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 flex items-center justify-center font-bold text-dark-900">
+                                            GE
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Software Engineer</p>
+                                            <p class="text-[10px] text-gray-400">Building solutions with code</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-dark-800/50 border-y border-gray-800/50 light:bg-slate-100 light:border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-mono font-bold text-cyan-400 tracking-widest uppercase mb-2">// About Me</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white light:text-slate-900">Mengenal Lebih Dekat</h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-cyan-500 to-emerald-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- About Card 1 -->
+                    <div class="bg-dark-900 border border-gray-800 p-8 rounded-2xl hover:border-cyan-500/50 transition-all light:bg-white light:border-slate-200 shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 light:text-slate-900">Akademik & Pendidikan</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed light:text-slate-600">
+                            Mahasiswa Teknik Informatika di STIE Insan Pembangunan. Berfokus pada pengembangan perangkat lunak, struktur data, dan keamanan sistem informasi.
+                        </p>
+                    </div>
+
+                    <!-- About Card 2 -->
+                    <div class="bg-dark-900 border border-gray-800 p-8 rounded-2xl hover:border-emerald-500/50 transition-all light:bg-white light:border-slate-200 shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 light:text-slate-900">Full-Stack Capability</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed light:text-slate-600">
+                            Terbiasa membangun arsitektur backend yang aman dengan Node.js/PHP serta antarmuka modern yang cepat & interaktif menggunakan React dan Tailwind CSS.
+                        </p>
+                    </div>
+
+                    <!-- About Card 3 -->
+                    <div class="bg-dark-900 border border-gray-800 p-8 rounded-2xl hover:border-purple-500/50 transition-all light:bg-white light:border-slate-200 shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 light:text-slate-900">Security Mindset</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed light:text-slate-600">
+                            Selalu menerapkan praktik keamanan standar seperti validasi input, pencegahan OWASP Top 10 vulnerabilities, serta enkripsi data pengguna.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack / Skills Section -->
+        <section id="skills" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-mono font-bold text-cyan-400 tracking-widest uppercase mb-2">// Tech Stack & Skills</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white light:text-slate-900">Teknologi yang Dikuasai</h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-cyan-500 to-emerald-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Skill Category 1: Frontend -->
+                    <div class="bg-dark-800/60 border border-gray-800 rounded-2xl p-6 hover:border-cyan-500/40 transition-all light:bg-white light:border-slate-200">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fa-solid fa-laptop-code text-cyan-400 text-xl"></i>
+                            <h4 class="font-bold text-white text-lg light:text-slate-900">Frontend</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-gray-300 light:bg-slate-100 light:border-slate-300 light:text-slate-800">HTML5</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-gray-300 light:bg-slate-100 light:border-slate-300 light:text-slate-800">CSS3</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-cyan-300 light:bg-slate-100 light:border-slate-300">JavaScript (ES6+)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-cyan-400 light:bg-slate-100 light:border-slate-300">React</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-teal-300 light:bg-slate-100 light:border-slate-300">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Category 2: Backend & Database -->
+                    <div class="bg-dark-800/60 border border-gray-800 rounded-2xl p-6 hover:border-emerald-500/40 transition-all light:bg-white light:border-slate-200">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fa-solid fa-server text-emerald-400 text-xl"></i>
+                            <h4 class="font-bold text-white text-lg light:text-slate-900">Backend & DB</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-emerald-400 light:bg-slate-100 light:border-slate-300">Node.js</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-gray-300 light:bg-slate-100 light:border-slate-300 light:text-slate-800">Express.js</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-indigo-400 light:bg-slate-100 light:border-slate-300">PHP</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-amber-400 light:bg-slate-100 light:border-slate-300">MySQL</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-emerald-300 light:bg-slate-100 light:border-slate-300">Supabase</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Category 3: Core Languages -->
+                    <div class="bg-dark-800/60 border border-gray-800 rounded-2xl p-6 hover:border-purple-500/40 transition-all light:bg-white light:border-slate-200">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fa-solid fa-code text-purple-400 text-xl"></i>
+                            <h4 class="font-bold text-white text-lg light:text-slate-900">Core Languages</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-purple-300 light:bg-slate-100 light:border-slate-300">C Language</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-yellow-300 light:bg-slate-100 light:border-slate-300">Python</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-blue-400 light:bg-slate-100 light:border-slate-300">SQL Queries</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-gray-300 light:bg-slate-100 light:border-slate-300 light:text-slate-800">Algorithms</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Category 4: Tools & Platforms -->
+                    <div class="bg-dark-800/60 border border-gray-800 rounded-2xl p-6 hover:border-blue-500/40 transition-all light:bg-white light:border-slate-200">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fa-solid fa-toolbox text-blue-400 text-xl"></i>
+                            <h4 class="font-bold text-white text-lg light:text-slate-900">Tools & Platforms</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-orange-400 light:bg-slate-100 light:border-slate-300">Git / GitHub</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-blue-300 light:bg-slate-100 light:border-slate-300">VS Code</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-white light:bg-slate-100 light:border-slate-300 light:text-slate-800">Vercel</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-dark-900 border border-gray-700 text-xs font-mono text-rose-400 light:bg-slate-100 light:border-slate-300">Postman</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="py-20 bg-dark-800/40 border-t border-gray-800/60 light:bg-slate-100 light:border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-mono font-bold text-cyan-400 tracking-widest uppercase mb-2">// Featured Projects</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white light:text-slate-900">Proyek Pilihan</h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-cyan-500 to-emerald-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project Card 1 -->
+                    <div class="bg-dark-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all group flex flex-col justify-between shadow-xl light:bg-white light:border-slate-200">
+                        <div>
+                            <!-- Mockup Container -->
+                            <div class="h-48 bg-gradient-to-br from-gray-800 to-dark-800 relative overflow-hidden flex items-center justify-center p-6 border-b border-gray-800">
+                                <div class="w-full h-full rounded-xl bg-dark-900/90 border border-gray-700 p-4 font-mono text-xs text-gray-400 flex flex-col justify-between group-hover:scale-105 transition-transform duration-300">
+                                    <div class="flex justify-between items-center text-cyan-400 border-b border-gray-800 pb-2">
+                                        <span><i class="fa-solid fa-book-bookmark mr-1"></i> Library_Sys</span>
+                                        <span class="text-[10px] text-emerald-400">REST API v1</span>
+                                    </div>
+                                    <div class="space-y-1 text-[11px] py-2">
+                                        <p class="text-gray-300">> GET /api/v1/books</p>
+                                        <p class="text-emerald-400">> 200 OK (35ms)</p>
+                                        <p class="text-gray-500">// Auth: Bearer JWT</p>
+                                    </div>
+                                    <div class="bg-gray-800/80 rounded px-2 py-1 text-[10px] text-gray-300 truncate">
+                                        MySQL connected to port 3306
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors light:text-slate-900">
+                                        Library Management System
+                                    </h4>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-6 leading-relaxed light:text-slate-600">
+                                    Aplikasi manajemen perpustakaan berbasis web dengan otentikasi role (Admin/Member), manajemen peminjaman buku otomatis, serta laporan transaksi.
+                                </p>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-gray-700 text-xs font-mono text-cyan-400">Node.js</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-gray-700 text-xs font-mono text-cyan-400">Express</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-gray-700 text-xs font-mono text-amber-400">MySQL</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-0 flex items-center gap-4">
+                            <button onclick="openModal('Library Management System', 'Sistem perpustakaan lengkap dengan otentikasi JWT, manajemen buku, pengembalian denda otomatis, dan ekspor PDF laporan.', ['Node.js', 'Express.js', 'MySQL', 'Tailwind CSS'])" class="flex-1 py-2.5 rounded-xl bg-dark-800 border border-gray-700 text-center text-xs font-bold text-gray-300 hover:text-white hover:border-cyan-400 transition-all light:bg-slate-100 light:border-slate-300 light:text-slate-800">
+                                Detail Proyek
+                            </button>
+                            <a href="https://github.com" target="_blank" aria-label="Project Repository" class="p-2.5 rounded-xl bg-dark-800 border border-gray-700 text-gray-300 hover:text-cyan-400 hover:border-cyan-400 transition-all light:bg-slate-100 light:border-slate-300 light:text-slate-800">
+                                <i class="fa-brands fa-github text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div class="bg-dark-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-emerald-500/50 transition-all group flex flex-col justify-between shadow-xl light:bg-white light:border-slate-200">
+                        <div>
+                            <!-- Mockup Container -->
+                            <div class="h-48 bg-gradient-to-br from-gray-800 to-dark-800 relative overflow-hidden flex items-center justify-center p-6 border-b border-gray-800">
+                                <div class="w-full h-full rounded-xl bg-dark-900/90 border border-gray-700 p-4 font-mono text-xs text-gray-400 flex flex-col justify-between group-hover:scale-105 transition-transform duration-300">
+                                    <div class="flex justify-between items-center text-emerald-400 border-b border-gray-800 pb-2">
+                                        <span><i class="fa-solid fa-shield-cat mr-1"></i> CyberSec_Audit</span>
+                                        <span class="text-[10px] text-emerald-400">Passed</span>
+                                    </div>
+                                    <div class="space-y-1 text-[11px] py-2">
+                                        <p class="text-gray-300">> Scan target: OWASP Top 10</p>
+                                        <p class="text-emerald-400">> SQLi Protection: ACTIVE</p>
+                                        <p class="text-emerald-400">> XSS Sanitization: ACTIVE</p>
+                                    </div>
+                                    <div class="bg-emerald-500/10 rounded px-2 py-1 text-[10px] text-emerald-400 truncate">
+                                        Security Score: 98/100
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors light:text-slate-900">
+                                        Web Security Audit Dashboard
+                                    </h4>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-6 leading-relaxed light:text-slate-600">
+                                    Dashboard analisis keamanan web terintegrasi untuk mendeteksi celah kerentanan SQL Injection, XSS, dan konfigurasi CORS yang tidak aman.
+                                </p>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-gray-700 text-xs font-mono text-purple-400">Python</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-gray-700 text-xs font-mono text-emerald-400">PHP Security</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-gray-700 text-xs font-mono text-cyan-400">OWASP</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-0 flex items-center gap-4">
+                            <button onclick="openModal('Web Security Audit Dashboard', 'Alat bantu auditor keamanan untuk pemindaian otomatis aplikasi web, menghasilkan laporan risiko dan rekomendasi perbaikan berbasis OWASP.', ['Python', 'PHP', 'Security Audit', 'Bash'])" class="flex-1 py-2.5 rounded-xl bg-dark-800 border border-gray-700 text-center text-xs font-bold text-gray-300 hover:text-white hover:border-emerald-400 transition-all light:bg-slate-100 light:border-slate-300 light:text-slate-800">
+                                Detail Proyek
+                            </button>
+                            <a href="https://github.com" target="_blank" aria-label="Project Repository" class="p-2.5 rounded-xl bg-dark-800 border border-gray-700 text-gray-300 hover:text-emerald-400 hover:border-emerald-400 transition-all light:bg-slate-100 light:border-slate-300 light:text-slate-800">
+                                <i class="fa-brands fa-github text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div class="bg-dark-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-purple-500/50 transition-all group flex flex-col justify-between shadow-xl light:bg-white light:border-slate-200">
+                        <div>
+                            <!-- Mockup Container -->
+                            <div class="h-48 bg-gradient-to-br from-gray-800 to-dark-800 relative overflow-hidden flex items-center justify-center p-6 border-b border-gray-800">
+                                <div class="w-full h-full rounded-xl bg-dark-900/90 border border-gray-700 p-4 font-mono text-xs text-gray-400 flex flex-col justify-between group-hover:scale-105 transition-transform duration-300">
+                                    <div class="flex justify-between items-center text-purple-400 border-b border-gray-800 pb-2">
+                                        <span><i class="fa-solid fa-cart-shopping mr-1"></i> E-Commerce_App</span>
+                                        <span class="text-[10px] text-cyan-400">Live Demo</span>
+                                    </div>
+                                    <div class="space-y-1 text-[11px] py-2">
+                                        <p class="text-gray-300">> Realtime Cart & Checkout</p>
+                                        <p class="text-purple-400">> Supabase Auth Enabled</p>
+                                        <p class="text-gray-500">// Responsive Tailwind Layout</p>
+                                    </div>
+                                    <div class="bg-purple-500/10 rounded px-2 py-1 text-[10px] text-purple-300 truncate">
+                                        Payment Gateway Integrated
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors light:text-slate-900">
+                                        Responsive E-Commerce Platform
+                                    </h4>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-6 leading-relaxed light:text-slate-600">
+                                    Platform toko online modern dengan katalog produk dinamis, keranjang belanja interaktif, filter kategori, serta sistem pembayaran.
+                                </p>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-gray-700 text-xs font-mono text-cyan-400">React</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-gray-700 text-xs font-mono text-teal-300">Tailwind</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-gray-700 text-xs font-mono text-emerald-300">Supabase</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-0 flex items-center gap-4">
+                            <button onclick="openModal('Responsive E-Commerce Platform', 'Aplikasi e-commerce cepat berbasis React yang terhubung ke database realtime Supabase dengan fitur pencarian instan dan payment gateway.', ['React', 'Tailwind CSS', 'Supabase', 'JavaScript'])" class="flex-1 py-2.5 rounded-xl bg-dark-800 border border-gray-700 text-center text-xs font-bold text-gray-300 hover:text-white hover:border-purple-400 transition-all light:bg-slate-100 light:border-slate-300 light:text-slate-800">
+                                Detail Proyek
+                            </button>
+                            <a href="https://github.com" target="_blank" aria-label="Project Repository" class="p-2.5 rounded-xl bg-dark-800 border border-gray-700 text-gray-300 hover:text-purple-400 hover:border-purple-400 transition-all light:bg-slate-100 light:border-slate-300 light:text-slate-800">
+                                <i class="fa-brands fa-github text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Detail Modal -->
+        <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+            <div class="bg-dark-900 border border-gray-800 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl light:bg-white light:border-slate-200">
+                <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h3 id="modal-title" class="text-2xl font-bold text-white mb-4 light:text-slate-900"></h3>
+                <p id="modal-desc" class="text-gray-300 text-sm leading-relaxed mb-6 light:text-slate-600"></p>
+                <div class="mb-6">
+                    <h5 class="text-xs font-mono text-gray-400 uppercase mb-2">Technologies Used:</h5>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-800 light:border-slate-200">
+                    <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-dark-800 text-gray-300 text-xs font-semibold hover:bg-gray-700 light:bg-slate-200 light:text-slate-800">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience & Education Timeline -->
+        <section id="experience" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-mono font-bold text-cyan-400 tracking-widest uppercase mb-2">// Journey & Education</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white light:text-slate-900">Pendidikan & Pengalaman</h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-cyan-500 to-emerald-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="max-w-4xl mx-auto relative">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-500 via-emerald-500 to-transparent -translate-x-1/2"></div>
+
+                    <div class="space-y-12">
+                        
+                        <!-- Timeline Item 1 -->
+                        <div class="relative flex flex-col sm:flex-row items-start group">
+                            <div class="sm:w-1/2 sm:pr-12 text-left sm:text-right pl-10 sm:pl-0 mb-2 sm:mb-0">
+                                <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono font-semibold border border-cyan-500/30 mb-2">
+                                   2025-present
+                                </span>
+                                <h4 class="text-xl font-bold text-white light:text-slate-900">STIE Insan Pembangunan</h4>
+                                <p class="text-cyan-400 font-medium text-sm">S1 Teknik Informatika / Computer Science</p>
+                            </div>
+                            <!-- Bullet Marker -->
+                            <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-2 border-cyan-400 flex items-center justify-center text-cyan-400 text-xs font-bold shadow-lg shadow-cyan-500/20 z-10 group-hover:scale-125 transition-transform">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div class="sm:w-1/2 sm:pl-12 pl-10">
+                                <div class="bg-dark-800/80 border border-gray-800 p-5 rounded-2xl light:bg-white light:border-slate-200">
+                                    <p class="text-gray-300 text-sm leading-relaxed light:text-slate-600">
+                                        Fokus akademis pada Rekayasa Perangkat Lunak, Algoritma Pemrograman, Keamanan Komputer, dan Sistem Basis Data. Aktif dalam pengerjaan riset & proyek sistem berbasis web.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 2 -->
+                        <div class="relative flex flex-col sm:flex-row-reverse items-start group">
+                            <div class="sm:w-1/2 sm:pl-12 text-left pl-10 sm:pl-0 mb-2 sm:mb-0">
+                                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-mono font-semibold border border-emerald-500/30 mb-2">
+                                    2025
+                                </span>
+                                <h4 class="text-xl font-bold text-white light:text-slate-900">Independent Web Developer</h4>
+                                <p class="text-emerald-400 font-medium text-sm">Freelance & Open Source</p>
+                            </div>
+                            <!-- Bullet Marker -->
+                            <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 text-xs font-bold shadow-lg shadow-emerald-500/20 z-10 group-hover:scale-125 transition-transform">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div class="sm:w-1/2 sm:pr-12 pl-10">
+                                <div class="bg-dark-800/80 border border-gray-800 p-5 rounded-2xl light:bg-white light:border-slate-200">
+                                    <p class="text-gray-300 text-sm leading-relaxed light:text-slate-600">
+                                        Mengembangkan solusi aplikasi web kustom untuk klien independen, mengintegrasikan REST API, merancang basis data MySQL/Supabase, dan mengoptimalkan performa web.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 3 -->
+                        <div class="relative flex flex-col sm:flex-row items-start group">
+                            <div class="sm:w-1/2 sm:pr-12 text-left sm:text-right pl-10 sm:pl-0 mb-2 sm:mb-0">
+                                <span class="inline-block px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-mono font-semibold border border-purple-500/30 mb-2">
+                                  2025
+                                </span>
+                                <h4 class="text-xl font-bold text-white light:text-slate-900">Academic Project Lead</h4>
+                                <p class="text-purple-400 font-medium text-sm">Campus Projects</p>
+                            </div>
+                            <!-- Bullet Marker -->
+                            <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-2 border-purple-400 flex items-center justify-center text-purple-400 text-xs font-bold shadow-lg shadow-purple-500/20 z-10 group-hover:scale-125 transition-transform">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="sm:w-1/2 sm:pl-12 pl-10">
+                                <div class="bg-dark-800/80 border border-gray-800 p-5 rounded-2xl light:bg-white light:border-slate-200">
+                                    <p class="text-gray-300 text-sm leading-relaxed light:text-slate-600">
+                                        Memimpin tim pengembang mahasiswa dalam pembuatan Sistem Manajemen Informasi Perpustakaan dan audit awal kerentanan aplikasi web internal kampus.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-dark-800/40 border-t border-gray-800/60 light:bg-slate-100 light:border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-mono font-bold text-cyan-400 tracking-widest uppercase mb-2">// Get In Touch</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white light:text-slate-900">Mari Berkolaborasi</h3>
+                    <div class="w-16 h-1 bg-gradient-to-r from-cyan-500 to-emerald-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
+                    
+                    <!-- Contact Info Panel -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-dark-900 border border-gray-800 rounded-2xl p-6 light:bg-white light:border-slate-200">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-white light:text-slate-900">Email Direct</h4>
+                                    <p class="text-xs text-gray-400 mb-2">Kirim pesan kapan saja</p>
+                                    <a href="mailto:galiheza@example.com" class="text-sm font-mono text-cyan-400 hover:underline">
+                                        galiheza@example.com
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-dark-900 border border-gray-800 rounded-2xl p-6 light:bg-white light:border-slate-200">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-white light:text-slate-900">Lokasi</h4>
+                                    <p class="text-xs text-gray-400 mb-2">Domisili Utama</p>
+                                    <p class="text-sm text-gray-300 light:text-slate-700">Tangerang, Banten, Indonesia</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-dark-900 border border-gray-800 rounded-2xl p-6 light:bg-white light:border-slate-200">
+                            <h4 class="text-base font-bold text-white mb-3 light:text-slate-900">Status Ketersediaan</h4>
+                            <div class="flex items-center gap-3 text-sm text-gray-300 light:text-slate-700">
+                                <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Terbuka untuk tawaran Project & Full-time Internship
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="bg-dark-900 border border-gray-800 rounded-2xl p-8 space-y-6 shadow-xl light:bg-white light:border-slate-200">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-xs font-mono text-gray-400 mb-2 light:text-slate-600">NAMA LENGKAP</label>
+                                    <input type="text" id="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-gray-700/80 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition-all text-sm light:bg-slate-50 light:border-slate-300 light:text-slate-900">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-mono text-gray-400 mb-2 light:text-slate-600">EMAIL</label>
+                                    <input type="email" id="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-gray-700/80 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition-all text-sm light:bg-slate-50 light:border-slate-300 light:text-slate-900">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-xs font-mono text-gray-400 mb-2 light:text-slate-600">SUBJEK</label>
+                                <input type="text" id="subject" required placeholder="Tawaran Project / Diskusi" class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-gray-700/80 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition-all text-sm light:bg-slate-50 light:border-slate-300 light:text-slate-900">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-mono text-gray-400 mb-2 light:text-slate-600">PESAN</label>
+                                <textarea id="message" rows="4" required placeholder="Halo Galih, saya berminat untuk berdiskusi mengenai..." class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-gray-700/80 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition-all text-sm light:bg-slate-50 light:border-slate-300 light:text-slate-900"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-xl font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 text-dark-900 hover:shadow-lg hover:shadow-cyan-500/20 transition-all">
+                                <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-gray-800/80 py-8 text-center text-sm text-gray-500 light:bg-white light:border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Galih Eza Kurniawansyah. All rights reserved.</p>
+            <p class="font-mono text-xs text-gray-400">Crafted with <span class="text-red-500">♥</span> using Tailwind CSS & JS</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to Top" class="fixed bottom-6 left-6 z-40 p-3 rounded-xl bg-dark-800 border border-gray-700 text-gray-300 opacity-0 pointer-events-none transition-all duration-300 hover:text-cyan-400 hover:border-cyan-400 light:bg-white light:border-slate-300 light:text-slate-800">
+        <i class="fa-solid fa-arrow-up text-lg"></i>
+    </button>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // DOM Elements
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const backToTopBtn = document.getElementById('back-to-top');
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+        const projectModal = document.getElementById('project-modal');
+
+        // Theme Toggle Functionality
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            document.documentElement.classList.toggle('light');
+        });
+
+        // Mobile Menu Drawer Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            } else {
+                menuIcon.classList.replace('fa-bars', 'fa-xmark');
+            }
+        });
+
+        // Close Mobile Menu when clicking a link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        // Scroll Event Listener for Back to Top Button & Navbar Shadow
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Contact Form Submission
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show Toast Notification
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Reset Form
+            contactForm.reset();
+
+            // Hide Toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        });
+
+        // Project Modal Functions
+        function openModal(title, description, tags) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = description;
+            
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = '';
+            tags.forEach(tag => {
+                const tagSpan = document.createElement('span');
+                tagSpan.className = 'px-3 py-1 rounded-lg bg-dark-800 border border-gray-700 text-xs font-mono text-cyan-400 light:bg-slate-100 light:border-slate-300';
+                tagSpan.textContent = tag;
+                tagsContainer.appendChild(tagSpan);
+            });
+
+            projectModal.classList.remove('hidden');
+            setTimeout(() => {
+                projectModal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeModal() {
+            projectModal.classList.add('opacity-0');
+            setTimeout(() => {
+                projectModal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal on background click
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
